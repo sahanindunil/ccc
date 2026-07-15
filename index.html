@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ceylon Chamber of Commerce - M365 Onboarding & Copilot Playbook Hub</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .code-font { font-family: 'JetBrains Mono', monospace; }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade { animation: fadeIn 0.3s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col antialiased selection:bg-amber-500 selection:text-slate-950">
+
+    <!-- Toast Notification for Prompts and Actions -->
+    <div id="toast" class="fixed bottom-5 right-5 z-[9999] bg-slate-900 border-2 border-emerald-500 text-emerald-400 px-5 py-3.5 rounded-xl shadow-2xl text-xs font-bold hidden transition-all duration-300 flex items-center gap-3">
+        <span class="text-base">✓</span>
+        <span id="toast-text">Target prompt copied to clipboard! Ready to paste into Copilot.</span>
+    </div>
+
+    <!-- Header Section -->
+    <header class="bg-slate-900/90 border-b border-slate-800/80 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-50 backdrop-blur-md">
+        <div class="flex items-center gap-3">
+            <div class="bg-amber-500 text-slate-950 px-2.5 py-1 rounded-lg font-black text-sm tracking-wider shadow-md shadow-amber-500/10">
+                CCC
+            </div>
+            <div>
+                <h1 class="text-md sm:text-lg font-extrabold text-white flex items-center gap-2">
+                    M365 Onboarding Hub & Copilot Playbook
+                </h1>
+                <p class="text-xs text-slate-400">Sri Lanka Economic Summit Strategy Session | Session Active Today</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+            <div class="text-right">
+                <p class="text-slate-500 font-medium">Presenter Console</p>
+                <p class="text-amber-400 font-bold">Sahan Indunil</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Live Workshop Assets Banner -->
+    <section class="bg-gradient-to-r from-blue-950/50 to-indigo-950/50 border-b border-blue-900/40 px-6 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl animate-pulse">📂</span>
+            <div>
+                <h2 class="text-sm font-bold text-blue-300">Live Workshop Workspace Repository</h2>
+                <p class="text-xs text-slate-400">Click download to access the 1,000-row Membership Directories, survey feedbacks, and P&L spreadsheets.</p>
+            </div>
+        </div>
+        <a href="https://coe921-my.sharepoint.com/:f:/g/personal/hi_sahanindunil_com/IgDpz8S5rTS2QJabffkedYNOAf33T4bhPGawzRJ6lIYkvHo?e=8FzEgg" target="_blank" class="w-full md:w-auto text-center bg-blue-600 hover:bg-blue-500 text-white text-xs font-extrabold px-5 py-3 rounded-lg shadow-lg hover:shadow-blue-500/20 transition transform hover:-translate-y-0.5 whitespace-nowrap">
+            📥 Download Master Demo Assets (.xlsx / .pdf)
+        </a>
+    </section>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-6 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- Sidebar Navigation -->
+        <nav class="lg:col-span-4 space-y-3">
+            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-500 mb-1 px-1">Workshop Playbook Steps</p>
+            
+            <button onclick="activateSection('step1')" id="nav-step1" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 bg-indigo-950/40 border-indigo-500/40 shadow-sm">
+                <span class="text-lg mt-0.5">📧</span>
+                <div class="flex-1">
+                    <h3 class="text-xs font-bold text-white">Step 1: Outlook Management & Renewal Templates</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Membership Renewal Generator, Rules setup, and Undo Send.</p>
+                </div>
+            </button>
+
+            <button onclick="activateSection('step2')" id="nav-step2" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 bg-slate-900/40 border-slate-800 hover:border-slate-700">
+                <span class="text-lg mt-0.5">🛡️</span>
+                <div class="flex-1">
+                    <h3 class="text-xs font-bold text-white">Step 2: 1TB OneDrive & Local Resiliency</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">PC Folder protection simulator & Version History controls.</p>
+                </div>
+            </button>
+
+            <button onclick="activateSection('step3')" id="nav-step3" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 bg-slate-900/40 border-slate-800 hover:border-slate-700">
+                <span class="text-lg mt-0.5">👥</span>
+                <div class="flex-1">
+                    <h3 class="text-xs font-bold text-white">Step 3: Teams Architecture & Sync Mapping</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Mapping channels & desktop sync protocols.</p>
+                </div>
+            </button>
+
+            <button onclick="activateSection('step4')" id="nav-step4" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 bg-slate-900/40 border-slate-800 hover:border-slate-700">
+                <span class="text-lg mt-0.5">🔄</span>
+                <div class="flex-1">
+                    <h3 class="text-xs font-bold text-white">Step 4: Real-time Loop & Planner Execution</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Collaborative meeting workflows linked to Tasks.</p>
+                </div>
+            </button>
+
+            <button onclick="activateSection('step5')" id="nav-step5" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 bg-slate-900/40 border-slate-800 hover:border-slate-700">
+                <span class="text-lg mt-0.5">📊</span>
+                <div class="flex-1">
+                    <h3 class="text-xs font-bold text-white">Step 5: Excel Optimization & Analytics</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Slicers, Sentiment analysis, & Inflation Forecaster.</p>
+                </div>
+            </button>
+
+            <button onclick="activateSection('step6')" id="nav-step6" class="w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 bg-slate-900/40 border-slate-800 hover:border-slate-700">
+                <span class="text-lg mt-0.5">🤖</span>
+                <div class="flex-1">
+                    <h3 class="text-xs font-bold text-white">Step 6: EIU Copilot Intelligence & Strategic Roadmap</h3>
+                    <p class="text-[10px] text-slate-400 mt-0.5">Summarizing policies & deploying seats.</p>
+                </div>
+            </button>
+        </nav>
+
+        <!-- Content Panel Container -->
+        <section class="lg:col-span-8 bg-slate-900 border border-slate-800/80 rounded-2xl p-6 min-h-[550px] shadow-xl relative">
+            
+            <!-- STEP 1: Outlook Management & Renewal Email Generator -->
+            <div id="step1" class="space-y-6 animate-fade">
+                <div class="border-b border-slate-800 pb-4">
+                    <span class="text-xs font-semibold text-indigo-400 tracking-wider uppercase">Step 1 Overview</span>
+                    <h2 class="text-xl font-extrabold text-white mt-1">Outlook Optimization & Membership Renewal Template Builder</h2>
+                    <p class="text-xs text-slate-400 mt-1">Configure advanced settings (Quick Parts, rules, delay sending) and generate modern membership renewal emails customized for Outlook.</p>
+                </div>
+
+                <!-- Outlook Best Practices Quick Guide -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/60">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-indigo-400 text-sm">⏱️</span>
+                            <h4 class="text-xs font-bold text-slate-200">Undo Send Delay</h4>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Prevent accidental emails. In Outlook web/app settings, toggle "Undo Send" and set the buffer parameter up to 10 seconds.</p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/60">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-emerald-400 text-sm">📁</span>
+                            <h4 class="text-xs font-bold text-slate-200">Automated Rules</h4>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Route emails containing keywords like "Economic Summit" or "Registration" directly to a priority triage folder.</p>
+                    </div>
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800/60">
+                        <div class="flex items-center gap-2 mb-2">
+                            <span class="text-amber-400 text-sm">⚡</span>
+                            <h4 class="text-xs font-bold text-slate-200">Outlook Quick Parts</h4>
+                        </div>
+                        <p class="text-[11px] text-slate-400 leading-relaxed">Save the generated template below as a Quick Part (Insert > Quick Parts) for instant insertion in 2 clicks.</p>
+                    </div>
+                </div>
+
+                <!-- Interactive Template Generator -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                        <h3 class="text-xs font-bold text-amber-400 flex items-center gap-2">
+                            <span>🛠️</span> Interactive Membership Renewal Email Customizer
+                        </h3>
+                        <span class="bg-slate-900 text-slate-400 px-2 py-0.5 rounded text-[10px] font-mono">Output: HTML/Rich Text</span>
+                    </div>
+
+                    <!-- Input Fields -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 mb-1.5">Member / Company Name</label>
+                            <input type="text" id="email-member-name" value="Abans Group PLC" oninput="updateEmailPreview()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 mb-1.5">Membership Tier</label>
+                            <select id="email-tier" onchange="updateEmailPreview()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                                <option value="Patron Corporate Member">Patron Corporate Member</option>
+                                <option value="Premium Enterprise Associate">Premium Enterprise Associate</option>
+                                <option value="Standard Corporate Affiliate" selected>Standard Corporate Affiliate</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 mb-1.5">Member ID Code</label>
+                            <input type="text" id="email-member-id" value="CCC-2026-8942" oninput="updateEmailPreview()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-400 mb-1.5">Renewal Deadline Date</label>
+                            <input type="date" id="email-deadline" value="2026-08-31" onchange="updateEmailPreview()" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs text-white focus:outline-none focus:border-indigo-500">
+                        </div>
+                    </div>
+
+                    <!-- Live Render Box -->
+                    <div class="border border-slate-800 rounded-lg overflow-hidden bg-slate-900">
+                        <div class="bg-slate-850 px-4 py-2 border-b border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+                            <span>Subject: <strong class="text-white" id="rendered-subject">🚀 Ready for the next runway? Renew your CCC membership today!</strong></span>
+                            <span class="text-[10px] text-emerald-400">Live Preview</span>
+                        </div>
+                        
+                        <!-- Actual Email HTML Output Preview Container -->
+                        <div class="p-6 text-xs text-slate-300 space-y-4 max-h-[300px] overflow-y-auto bg-slate-900" id="email-preview-body">
+                            <!-- Injected dynamically by JS -->
+                        </div>
+                    </div>
+
+                    <!-- Action Control Buttons -->
+                    <div class="flex items-center gap-3">
+                        <button onclick="copyEmailToClipboard()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs py-2.5 px-4 rounded-lg flex items-center justify-center gap-2 transition">
+                            <span>📋</span> Copy Template HTML for Outlook
+                        </button>
+                        <button onclick="copyPlainEmail()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs py-2.5 px-4 rounded-lg transition">
+                            Copy Text Only
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 2: OneDrive Resiliency -->
+            <div id="step2" class="space-y-6 hidden animate-fade">
+                <div class="border-b border-slate-800 pb-4">
+                    <span class="text-xs font-semibold text-emerald-400 tracking-wider uppercase">Step 2 Overview</span>
+                    <h2 class="text-xl font-extrabold text-white mt-1">1TB OneDrive Architecture & Folder Resiliency</h2>
+                    <p class="text-xs text-slate-400 mt-1">Secure local files by correctly redirecting critical PC profiles to cloud endpoints and using enterprise disaster recovery mechanisms.</p>
+                </div>
+
+                <!-- Interactive Backup Simulator -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <h3 class="text-xs font-bold text-emerald-400 flex items-center gap-2">
+                        <span>🛡️</span> Interactive Windows Folder Protection Simulator
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Simulate activating PC Folder backup to secure your computer's local profiles under the enterprise 1TB quota.</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Folder Item 1 -->
+                        <div id="sync-desktop" class="bg-slate-900 p-4 rounded-xl border border-rose-500/30 flex flex-col justify-between h-32 transition">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xl">🖥️</span>
+                                <span id="badge-desktop" class="bg-rose-950/80 border border-rose-500 text-rose-400 text-[9px] px-1.5 py-0.5 rounded font-bold">Unsecured</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-extrabold text-slate-200">Desktop Files</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Summit keynote slides, raw drafts.</p>
+                            </div>
+                            <button onclick="toggleSync('desktop')" class="mt-2 w-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] py-1 rounded transition font-bold">Activate Protection</button>
+                        </div>
+
+                        <!-- Folder Item 2 -->
+                        <div id="sync-documents" class="bg-slate-900 p-4 rounded-xl border border-rose-500/30 flex flex-col justify-between h-32 transition">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xl">📁</span>
+                                <span id="badge-documents" class="bg-rose-950/80 border border-rose-500 text-rose-400 text-[9px] px-1.5 py-0.5 rounded font-bold">Unsecured</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-extrabold text-slate-200">Documents Profile</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">P&L spreadsheets, directories.</p>
+                            </div>
+                            <button onclick="toggleSync('documents')" class="mt-2 w-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] py-1 rounded transition font-bold">Activate Protection</button>
+                        </div>
+
+                        <!-- Folder Item 3 -->
+                        <div id="sync-pictures" class="bg-slate-900 p-4 rounded-xl border border-rose-500/30 flex flex-col justify-between h-32 transition">
+                            <div class="flex justify-between items-start">
+                                <span class="text-xl">🖼️</span>
+                                <span id="badge-pictures" class="bg-rose-950/80 border border-rose-500 text-rose-400 text-[9px] px-1.5 py-0.5 rounded font-bold">Unsecured</span>
+                            </div>
+                            <div>
+                                <h4 class="text-xs font-extrabold text-slate-200">Pictures Profile</h4>
+                                <p class="text-[10px] text-slate-500 mt-0.5">Media assets, branding logos.</p>
+                            </div>
+                            <button onclick="toggleSync('pictures')" class="mt-2 w-full bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] py-1 rounded transition font-bold">Activate Protection</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Version History Simulator -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-2">
+                        <span>⏳</span> Version History Recovery Simulation
+                    </h3>
+                    <p class="text-[11px] text-slate-400">OneDrive automatically retains file snap-shots. Simulate restoring an elder non-corrupt version of your critical Master Directory sheet.</p>
+
+                    <div class="border border-slate-800 rounded-lg divide-y divide-slate-800/60 overflow-hidden bg-slate-900 text-xs">
+                        <!-- Version 3 -->
+                        <div class="p-3 flex items-center justify-between hover:bg-slate-850/50">
+                            <div>
+                                <p class="font-bold text-slate-200">Version 3.0 <span class="bg-amber-950 text-amber-400 px-1.5 py-0.2 rounded text-[9px]">Active / Damaged</span></p>
+                                <p class="text-[10px] text-slate-500">Modified by Internal Admin | Today at 02:45 AM</p>
+                            </div>
+                            <span class="text-[10px] text-rose-400 font-bold">Current Damaged File</span>
+                        </div>
+                        <!-- Version 2 -->
+                        <div class="p-3 flex items-center justify-between hover:bg-slate-850/50">
+                            <div>
+                                <p class="font-bold text-slate-200">Version 2.0 <span class="bg-emerald-950 text-emerald-400 px-1.5 py-0.2 rounded text-[9px]">Stable Baseline</span></p>
+                                <p class="text-[10px] text-slate-500">Modified by System Automated Backup | Yesterday at 05:00 PM</p>
+                            </div>
+                            <button onclick="simulateRestore('2.0')" class="bg-blue-600 hover:bg-blue-500 text-white text-[10px] px-3 py-1 rounded font-extrabold transition">Restore This Version</button>
+                        </div>
+                        <!-- Version 1 -->
+                        <div class="p-3 flex items-center justify-between hover:bg-slate-850/50">
+                            <div>
+                                <p class="font-bold text-slate-200">Version 1.0 <span class="bg-slate-800 text-slate-400 px-1.5 py-0.2 rounded text-[9px]">Original Import</span></p>
+                                <p class="text-[10px] text-slate-500">Created by Sahan Indunil | 3 days ago at 09:12 AM</p>
+                            </div>
+                            <button onclick="simulateRestore('1.0')" class="bg-blue-600 hover:bg-blue-500 text-white text-[10px] px-3 py-1 rounded font-extrabold transition">Restore This Version</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Teams Channel & Storage Architecture -->
+            <div id="step3" class="space-y-6 hidden animate-fade">
+                <div class="border-b border-slate-800 pb-4">
+                    <span class="text-xs font-semibold text-blue-400 tracking-wider uppercase">Step 3 Overview</span>
+                    <h2 class="text-xl font-extrabold text-white mt-1">Teams Channels & SharePoint File Synchronization</h2>
+                    <p class="text-xs text-slate-400 mt-1">Establish clear team layouts to ensure files loaded in standard or private channels synchronize natively to standard SharePoint sites.</p>
+                </div>
+
+                <!-- Naming Convention Map -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <h3 class="text-xs font-bold text-blue-400 flex items-center gap-2">
+                            <span>📂</span> Channels and SharePoint Mapping Architecture
+                        </h3>
+                        <span class="text-[9px] bg-slate-900 border border-slate-800 px-2 py-0.5 rounded text-slate-400">CCC Standard Layout</span>
+                    </div>
+
+                    <!-- Schematic Layout -->
+                    <div class="space-y-3">
+                        <!-- Node 1 -->
+                        <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                            <div>
+                                <h4 class="font-bold text-slate-200">🛡️ CCC-Economic-Summit-2026 <span class="text-[10px] text-slate-500">(Teams Workspace Group)</span></h4>
+                                <p class="text-[10px] text-slate-400 mt-1">Unified anchor team for executive members, presenters, and logistical crews.</p>
+                            </div>
+                            <span class="text-[10px] text-amber-400 bg-amber-950/40 px-2.5 py-1 rounded-full font-bold self-start md:self-auto">Primary Workspace</span>
+                        </div>
+
+                        <!-- Sub-tree layout -->
+                        <div class="pl-4 md:pl-8 border-l border-slate-800 space-y-3 relative">
+                            <!-- Standard Channel -->
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                                <div>
+                                    <h4 class="font-bold text-indigo-300"># General <span class="text-[10px] text-slate-500">(Standard Channel)</span></h4>
+                                    <p class="text-[10px] text-slate-400 mt-1">Files map directly to SharePoint library path: <code class="code-font text-emerald-400 text-[10px]">Shared Documents/General</code></p>
+                                </div>
+                                <span class="text-[10px] text-indigo-400 bg-indigo-950/40 px-2.5 py-1 rounded-full font-bold self-start md:self-auto">All Members Sync</span>
+                            </div>
+
+                            <!-- Private Channel -->
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                                <div>
+                                    <h4 class="font-bold text-amber-300">🔒 # Premium-Finance <span class="text-[10px] text-slate-500">(Private Channel)</span></h4>
+                                    <p class="text-[10px] text-slate-400 mt-1">Maps to an independent, dedicated SharePoint team site collection for restricted security.</p>
+                                </div>
+                                <span class="text-[10px] text-amber-400 bg-amber-950/40 px-2.5 py-1 rounded-full font-bold self-start md:self-auto">Restricted Finance Group</span>
+                            </div>
+
+                            <!-- Shared Channel -->
+                            <div class="bg-slate-900 p-3 rounded-lg border border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs">
+                                <div>
+                                    <h4 class="font-bold text-purple-300">🔗 # EIU-External-Research <span class="text-[10px] text-slate-500">(Shared Channel)</span></h4>
+                                    <p class="text-[10px] text-slate-400 mt-1">Allows external partners or vendors to collaborate without requiring guest invites.</p>
+                                </div>
+                                <span class="text-[10px] text-purple-400 bg-purple-950/40 px-2.5 py-1 rounded-full font-bold self-start md:self-auto">B2B Collaboration</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- OneDrive/SharePoint Sync Protocol Instruction -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-2">
+                        <span>⚡</span> Presenter Tip: How to Sync Files to Desktop File Explorer
+                    </h3>
+                    <ol class="list-decimal list-inside text-xs text-slate-300 space-y-2 leading-relaxed">
+                        <li>Navigate to the **Files** tab inside any Microsoft Teams channel.</li>
+                        <li>Click the **"Sync"** button located in the top control bar.</li>
+                        <li>This hooks into your local OneDrive engine to present your team's folders directly in **Windows Explorer**.</li>
+                        <li>*Caution:* Never click "Add shortcut to OneDrive" and "Sync" on the exact same folder to avoid metadata conflict cycles!</li>
+                    </ol>
+                </div>
+            </div>
+
+            <!-- STEP 4: Real-time Loop & Planner Execution -->
+            <div id="step4" class="space-y-6 hidden animate-fade">
+                <div class="border-b border-slate-800 pb-4">
+                    <span class="text-xs font-semibold text-purple-400 tracking-wider uppercase">Step 4 Overview</span>
+                    <h2 class="text-xl font-extrabold text-white mt-1">Real-time Microsoft Loop & Planner Task Alignment</h2>
+                    <p class="text-xs text-slate-400 mt-1">Learn to create highly collaborative Loop components and sync action items to Microsoft Planner tasks seamlessly.</p>
+                </div>
+
+                <!-- Live Simulation of Loop Component -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <h3 class="text-xs font-bold text-purple-400 flex items-center gap-2">
+                            <span>🔄</span> Live Collaborative Loop Table Simulator
+                        </h3>
+                        <span class="text-[10px] text-emerald-400 animate-pulse font-bold">● 2 Colleagues Editing Live</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400">Type or check elements inside this active Loop simulation. Any team member can co-create in Outlook or Teams chats instantly.</p>
+
+                    <!-- Mock Collaborative Space -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-slate-950 text-slate-400 text-[10px] uppercase tracking-wider">
+                                <tr>
+                                    <th class="p-3">Summit Action Item</th>
+                                    <th class="p-3">Assigned Owner</th>
+                                    <th class="p-3">Task Status</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800" id="loop-table-body">
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-200">Prepare 1,000-row Directory File</td>
+                                    <td class="p-3">Sahan Indunil</td>
+                                    <td class="p-3">
+                                        <select class="bg-slate-950 border border-slate-800 text-emerald-400 font-bold rounded p-1 text-[10px]" onchange="triggerToast('Updated Task Status in Loop!')">
+                                            <option value="ready">Completed ✅</option>
+                                            <option value="pending">In Progress</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-200">Send Renewal Invites via Outlook Template</td>
+                                    <td class="p-3">Marketing Operations</td>
+                                    <td class="p-3">
+                                        <select class="bg-slate-950 border border-slate-800 text-amber-400 font-bold rounded p-1 text-[10px]" onchange="triggerToast('Updated Task Status in Loop!')">
+                                            <option value="ready">Completed</option>
+                                            <option value="pending" selected>In Progress ⚡</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="p-3 font-semibold text-slate-200">Consolidate Inflation Impact Survey</td>
+                                    <td class="p-3">Research Unit</td>
+                                    <td class="p-3">
+                                        <select class="bg-slate-950 border border-slate-800 text-rose-400 font-bold rounded p-1 text-[10px]" onchange="triggerToast('Updated Task Status in Loop!')">
+                                            <option value="ready">Completed</option>
+                                            <option value="pending" selected>Under Review ⏱️</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Custom row adder -->
+                    <div class="flex items-center gap-2 mt-2">
+                        <input type="text" id="new-loop-item" placeholder="Add custom action item..." class="flex-1 bg-slate-900 border border-slate-800 text-xs px-3 py-2 rounded focus:outline-none focus:border-purple-500 text-white">
+                        <button onclick="addLoopRow()" class="bg-purple-600 hover:bg-purple-500 text-white text-xs px-4 py-2 rounded font-extrabold transition">
+                            Add Line Item
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 5: Excel Optimization & AI Analytics -->
+            <div id="step5" class="space-y-6 hidden animate-fade">
+                <div class="border-b border-slate-800 pb-4">
+                    <span class="text-xs font-semibold text-amber-400 tracking-wider uppercase">Step 5 Overview</span>
+                    <h2 class="text-xl font-extrabold text-white mt-1">Master Excel Analytics & Data Modeling</h2>
+                    <p class="text-xs text-slate-400 mt-1">Sift through large databases, analyze member feedback with text metrics, and perform active inflation projections.</p>
+                </div>
+
+                <!-- Mini Database Slicer Simulator -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <h3 class="text-xs font-bold text-amber-400 flex items-center gap-2">
+                        <span>📊</span> Interactive Membership Directory Analytics & Sentiment Slicer
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Demonstrating Excel filters and basic sentiment mining on simulated Sri Lanka Economic Summit feedback data.</p>
+
+                    <div class="flex items-center gap-2 mb-3">
+                        <span class="text-xs text-slate-400">Filter Membership Tier:</span>
+                        <button onclick="filterExcelData('All')" class="bg-slate-850 hover:bg-slate-800 text-slate-200 text-[10px] px-2.5 py-1 rounded border border-slate-800 font-bold">Show All</button>
+                        <button onclick="filterExcelData('Corporate')" class="bg-indigo-950/80 border border-indigo-500/40 text-indigo-300 text-[10px] px-2.5 py-1 rounded font-bold">Corporate</option>
+                        <button onclick="filterExcelData('Enterprise')" class="bg-amber-950/80 border border-amber-500/40 text-amber-300 text-[10px] px-2.5 py-1 rounded font-bold">Enterprise</option>
+                    </div>
+
+                    <div class="bg-slate-900 border border-slate-800 rounded-lg overflow-hidden">
+                        <table class="w-full text-xs text-left">
+                            <thead class="bg-slate-950 text-slate-400 text-[10px] uppercase">
+                                <tr>
+                                    <th class="p-3">Company Name</th>
+                                    <th class="p-3">Tier</th>
+                                    <th class="p-3">Summit Feedback Comment</th>
+                                    <th class="p-3 text-center">Sentiment Index</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-800" id="excel-table-body">
+                                <tr data-tier="Corporate">
+                                    <td class="p-3 font-semibold text-slate-200">Abans Group PLC</td>
+                                    <td class="p-3 text-indigo-300 text-[11px]">Corporate</td>
+                                    <td class="p-3 text-slate-400">"The policy guidelines given by CCC were extremely impactful."</td>
+                                    <td class="p-3 text-center"><span class="bg-emerald-950/80 text-emerald-400 px-2 py-0.5 rounded font-bold text-[10px]">Positive 0.94</span></td>
+                                </tr>
+                                <tr data-tier="Enterprise">
+                                    <td class="p-3 font-semibold text-slate-200">Cargills Ceylon PLC</td>
+                                    <td class="p-3 text-amber-300 text-[11px]">Enterprise</td>
+                                    <td class="p-3 text-slate-400">"Supply chains need clear inflation forecasting dashboards."</td>
+                                    <td class="p-3 text-center"><span class="bg-slate-800 text-slate-400 px-2 py-0.5 rounded font-bold text-[10px]">Neutral 0.52</span></td>
+                                </tr>
+                                <tr data-tier="Corporate">
+                                    <td class="p-3 font-semibold text-slate-200">Hayleys PLC</td>
+                                    <td class="p-3 text-indigo-300 text-[11px]">Corporate</td>
+                                    <td class="p-3 text-slate-400">"Excellent focus on export diversification. Very optimistic."</td>
+                                    <td class="p-3 text-center"><span class="bg-emerald-950/80 text-emerald-400 px-2 py-0.5 rounded font-bold text-[10px]">Positive 0.98</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Sri Lanka Economic Summit Inflation Forecaster -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-2">
+                        <span>📈</span> Sri Lanka Economic Outlook Inflation Forecaster Simulator
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Change parameters below to see how inflation scenarios affect baseline membership subscription yields.</p>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold text-slate-400 mb-1.5 uppercase">Annual Inflation Rate Assumption (%)</label>
+                            <input type="range" id="param-inflation" min="2" max="25" value="12" class="w-full h-1 bg-slate-800 rounded-lg appearance-none cursor-pointer accent-amber-500" oninput="calculateForecast()">
+                            <div class="flex justify-between text-[10px] text-slate-400 mt-1">
+                                <span>Low (2%)</span>
+                                <span class="text-amber-400 font-bold" id="label-inflation">12%</span>
+                                <span>High (25%)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-center">
+                            <span class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Projected Next-Year Subscription Base Yield</span>
+                            <span class="text-2xl font-black text-white mt-1" id="calculated-total">LKR 4,480,000</span>
+                            <span class="text-[9px] text-emerald-400 mt-0.5">Calculated using inflation index compound adjustments</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 6: Copilot Intelligence & Strategic Roadmap -->
+            <div id="step6" class="space-y-6 hidden animate-fade">
+                <div class="border-b border-slate-800 pb-4">
+                    <span class="text-xs font-semibold text-emerald-400 tracking-wider uppercase">Step 6 Overview</span>
+                    <h2 class="text-xl font-extrabold text-white mt-1">Copilot EIU Intelligence Prompts & 10-Seat Upgrade Roadmap</h2>
+                    <p class="text-xs text-slate-400 mt-1">Leverage advanced prompt engineering blueprints to analyze policy data, summarize economic briefs, and execute your M365 migration strategy.</p>
+                </div>
+
+                <!-- Copilot Prompt Library -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <h3 class="text-xs font-bold text-emerald-400 flex items-center gap-2">
+                        <span>🤖</span> High-Performance Prompt Blueprints (Click to Copy)
+                    </h3>
+                    <p class="text-[11px] text-slate-400">Copy these target-engineered prompt templates directly into Microsoft Copilot to extract structured intelligence from complex spreadsheets.</p>
+
+                    <div class="space-y-3">
+                        <!-- Prompt 1 -->
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold text-amber-400 uppercase tracking-wider">Blueprint: Data Synthesis & Summarization</span>
+                                <button onclick="copyPromptText('synthesize-prompt')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold px-3 py-1 rounded transition">Copy Prompt</button>
+                            </div>
+                            <p class="text-xs text-slate-300 italic" id="synthesize-prompt">
+                                "Act as an expert economic policy analyst for the Ceylon Chamber of Commerce. Read this 1,000-row Summit Database. Synthesize the key feedback points into a clear SWOT matrix highlighting top structural reforms recommended by enterprise corporate members."
+                            </p>
+                        </div>
+
+                        <!-- Prompt 2 -->
+                        <div class="bg-slate-900 p-4 rounded-xl border border-slate-800 flex flex-col justify-between gap-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-[10px] font-bold text-purple-400 uppercase tracking-wider">Blueprint: Membership Customizer Assistant</span>
+                                <button onclick="copyPromptText('customize-prompt')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-[10px] font-bold px-3 py-1 rounded transition">Copy Prompt</button>
+                            </div>
+                            <p class="text-xs text-slate-300 italic" id="customize-prompt">
+                                "Draft a personalized email for the corporate executive of [Member Name] under the ID [Member ID]. Write in a highly strategic, professional tone that links their membership renewal directly to the upcoming priority agenda of the Sri Lanka Economic Summit 2026."
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10-Seat Upgrade Roadmap -->
+                <div class="bg-slate-950 p-5 rounded-xl border border-slate-800 space-y-4">
+                    <h3 class="text-xs font-bold text-white flex items-center gap-2">
+                        <span>🗺️</span> 10-Seat Enterprise M365 Transition Plan
+                    </h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
+                        <div class="bg-slate-900 p-3.5 rounded-lg border-l-4 border-amber-500">
+                            <span class="text-[10px] text-slate-500 uppercase font-black">Stage 01</span>
+                            <h4 class="font-extrabold text-white mt-1">Tenant Setup</h4>
+                            <p class="text-[10px] text-slate-400 mt-1">Configure domains and provision credentials for the core 10 users.</p>
+                        </div>
+                        <div class="bg-slate-900 p-3.5 rounded-lg border-l-4 border-blue-500">
+                            <span class="text-[10px] text-slate-500 uppercase font-black">Stage 02</span>
+                            <h4 class="font-extrabold text-white mt-1">Data Migration</h4>
+                            <p class="text-[10px] text-slate-400 mt-1">Move shared assets to 1TB OneDrive sync baselines.</p>
+                        </div>
+                        <div class="bg-slate-900 p-3.5 rounded-lg border-l-4 border-purple-500">
+                            <span class="text-[10px] text-slate-500 uppercase font-black">Stage 03</span>
+                            <h4 class="font-extrabold text-white mt-1">Teams Launch</h4>
+                            <p class="text-[10px] text-slate-400 mt-1">Map Summit channel structures and SharePoint endpoints.</p>
+                        </div>
+                        <div class="bg-slate-900 p-3.5 rounded-lg border-l-4 border-emerald-500">
+                            <span class="text-[10px] text-slate-500 uppercase font-black">Stage 04</span>
+                            <h4 class="font-extrabold text-white mt-1">Copilot Rollout</h4>
+                            <p class="text-[10px] text-slate-400 mt-1">Enable AI capabilities across all productivity suites.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer section -->
+    <footer class="bg-slate-950 border-t border-slate-900/80 px-6 py-6 text-center text-xs text-slate-500 space-y-2 mt-auto">
+        <p>© 2026 Ceylon Chamber of Commerce (CCC). All Rights Reserved.</p>
+        <p>Strategic Workshop Hub designed for executive onboarding, digital migration, and secure productivity workflows.</p>
+    </footer>
+
+    <!-- Core JavaScript Engine -->
+    <script>
+        // Set standard active panel state on boot
+        window.onload = function() {
+            updateEmailPreview();
+            calculateForecast();
+        }
+
+        // Toggle visibility between active Steps/Sections
+        function activateSection(targetId) {
+            // Hide all container components
+            const sections = ['step1', 'step2', 'step3', 'step4', 'step5', 'step6'];
+            sections.forEach(id => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.classList.add('hidden');
+                }
+                
+                // Reset corresponding navigation button styles
+                const navBtn = document.getElementById('nav-' + id);
+                if (navBtn) {
+                    navBtn.className = "w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 bg-slate-900/40 border-slate-800 hover:border-slate-700";
+                }
+            });
+
+            // Show active element
+            const activeSection = document.getElementById(targetId);
+            if (activeSection) {
+                activeSection.classList.remove('hidden');
+            }
+
+            // Set active focus style on the nav button
+            const activeBtn = document.getElementById('nav-' + targetId);
+            if (activeBtn) {
+                activeBtn.className = "w-full text-left p-3.5 rounded-xl border transition flex items-start gap-3 bg-indigo-950/40 border-indigo-500/40 shadow-sm";
+            }
+        }
+
+        // Display highly custom status toast alert messages
+        function triggerToast(message) {
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toast-text');
+            if (toast && toastText) {
+                toastText.innerText = message;
+                toast.classList.remove('hidden');
+                toast.classList.add('animate-bounce');
+                
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                    toast.classList.remove('animate-bounce');
+                }, 3000);
+            }
+        }
+
+        // Live update generator for Step 1 Email Customization preview
+        function updateEmailPreview() {
+            const name = document.getElementById('email-member-name').value || '[Company Name]';
+            const tier = document.getElementById('email-tier').value;
+            const idCode = document.getElementById('email-member-id').value || '[Member ID]';
+            const deadlineInput = document.getElementById('email-deadline').value;
+            
+            // Format date nicely
+            let displayDate = deadlineInput;
+            if (deadlineInput) {
+                const dateObj = new Date(deadlineInput);
+                displayDate = dateObj.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+            } else {
+                displayDate = '[Deadline Date]';
+            }
+
+            const subjectText = `🚀 Ready for the next runway? Renew your CCC membership today!`;
+            document.getElementById('rendered-subject').innerText = subjectText;
+
+            // Generate premium HTML rendering inside the preview container
+            const htmlContent = `
+                <div style="font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6; color: #cbd5e1;">
+                    <p style="margin-bottom: 12px;">Dear Executive Team at <strong>${name}</strong>,</p>
+                    
+                    <p style="margin-bottom: 12px;">Clear skies and new horizons ahead—but only if your flight plan is locked in!</p>
+                    
+                    <p style="margin-bottom: 12px;">Your <strong>Ceylon Chamber of Commerce</strong> membership is coming up for renewal, and we don’t want you to miss a single beat (or breakthrough) in the coming year. As a valued <strong>${tier}</strong>, your seat in the control tower is already reserved.</p>
+                    
+                    <p style="margin-bottom: 12px; font-weight: bold; color: #fbbf24;">Here is a quick look at what’s waiting for you on the next leg of our journey:</p>
+                    
+                    <ul style="margin-bottom: 16px; padding-left: 20px;">
+                        <li style="margin-bottom: 6px;"><strong>Exclusive Tech & Strategy Insights:</strong> First-class access to specialized playbooks and elite frameworks.</li>
+                        <li style="margin-bottom: 6px;"><strong>High-Altitude Networking:</strong> Direct lines to industry veterans, innovators, and global builders.</li>
+                        <li style="margin-bottom: 6px;"><strong>Advanced Upskilling:</strong> Direct access to cutting-edge training sessions, masterclasses, and technical deep-dives.</li>
+                    </ul>
+                    
+                    <p style="margin-bottom: 16px;">Let’s keep the momentum flying high. Re-activating your membership takes less than two minutes.</p>
+                    
+                    <div style="text-align: center; margin: 20px 0;">
+                        <a href="#" onclick="event.preventDefault();" style="background-color: #2563eb; color: #ffffff; padding: 10px 20px; text-decoration: none; border-radius: 8px; font-weight: bold; display: inline-block;">👉 Renew Your CCC Membership Now</a>
+                    </div>
+                    
+                    <blockquote style="background-color: #0f172a; border-left: 4px solid #4f46e5; padding: 12px; margin: 16px 0; border-radius: 4px;">
+                        <strong>Current Membership Details:</strong><br>
+                        • Member ID: <span style="font-family: monospace; color: #a78bfa;">${idCode}</span><br>
+                        • Current Tier: <span>${tier}</span><br>
+                        • Expiry Date: <span style="color: #f87171;">${displayDate}</span>
+                    </blockquote>
+                    
+                    <p style="margin-bottom: 12px;">If you need any assistance with the renewal process, corporate billing, or adjusting your tier, just reply directly to this email. Our support team is ready to guide you in.</p>
+                    
+                    <p style="margin-top: 20px; border-top: 1px solid #334155; padding-top: 12px;">
+                        Thank you for being an integral part of the CCC crew. Let’s build the future, precisely.<br><br>
+                        Clear skies,<br><br>
+                        <strong>Sahan Indunil</strong><br>
+                        <span style="color: #94a3b8; font-size: 11px;">CCC Operations Team</span>
+                    </p>
+                </div>
+            `;
+            
+            document.getElementById('email-preview-body').innerHTML = htmlContent;
+        }
+
+        // Fallback robust text copying mechanism for outlook email
+        function copyEmailToClipboard() {
+            const previewContainer = document.getElementById('email-preview-body');
+            
+            // Build rich text styling wrapping to enable paste with direct formatting inside outlook mail composer
+            const rawHTML = previewContainer.innerHTML;
+            
+            const listener = function(e) {
+                e.clipboardData.setData('text/html', rawHTML);
+                e.clipboardData.setData('text/plain', previewContainer.innerText);
+                e.preventDefault();
+            };
+            
+            document.addEventListener('copy', listener);
+            document.execCommand('copy');
+            document.removeEventListener('copy', listener);
+            
+            triggerToast("✓ Rich-formatted Email copied! Paste directly (Ctrl+V) into Outlook.");
+        }
+
+        // Copy clean plain text version only
+        function copyPlainEmail() {
+            const previewContainer = document.getElementById('email-preview-body');
+            const textToCopy = previewContainer.innerText;
+            
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = textToCopy;
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            
+            triggerToast("✓ Plain-text template copied successfully!");
+        }
+
+        // Toggle simulated security backups for Step 2
+        function toggleSync(folderName) {
+            const container = document.getElementById('sync-' + folderName);
+            const badge = document.getElementById('badge-' + folderName);
+            
+            if (badge.innerText === "Unsecured") {
+                badge.innerText = "Secured ☁️";
+                badge.className = "bg-emerald-950/80 border border-emerald-500 text-emerald-400 text-[9px] px-1.5 py-0.5 rounded font-bold";
+                container.className = "bg-slate-900 p-4 rounded-xl border border-emerald-500/30 flex flex-col justify-between h-32 transition";
+                triggerToast(`✓ Secured Desktop PC path: ${folderName} profile sync active!`);
+            } else {
+                badge.innerText = "Unsecured";
+                badge.className = "bg-rose-950/80 border border-rose-500 text-rose-400 text-[9px] px-1.5 py-0.5 rounded font-bold";
+                container.className = "bg-slate-900 p-4 rounded-xl border border-rose-500/30 flex flex-col justify-between h-32 transition";
+            }
+        }
+
+        // Version restore action feedback
+        function simulateRestore(versionCode) {
+            triggerToast(`✓ Version history recovery initialized. Restoring Version ${versionCode} baseline...`);
+        }
+
+        // Copy prompts library tool
+        function copyPromptText(promptId) {
+            const paragraph = document.getElementById(promptId);
+            const dummy = document.createElement("textarea");
+            document.body.appendChild(dummy);
+            dummy.value = paragraph.innerText.trim();
+            dummy.select();
+            document.execCommand("copy");
+            document.body.removeChild(dummy);
+            
+            triggerToast("✓ Copilot prompt blueprint copied! Paste into MS Copilot.");
+        }
+
+        // Adding collaborative row item in Step 4
+        function addLoopRow() {
+            const inputVal = document.getElementById('new-loop-item').value;
+            if (!inputVal) {
+                triggerToast("Please type a valid action description first!");
+                return;
+            }
+
+            const tbody = document.getElementById('loop-table-body');
+            const newRow = document.createElement('tr');
+            newRow.className = "divide-y divide-slate-800 border-t border-slate-800";
+            newRow.innerHTML = `
+                <td class="p-3 font-semibold text-slate-200">${inputVal}</td>
+                <td class="p-3 text-slate-400">External Participant</td>
+                <td class="p-3">
+                    <span class="bg-indigo-950 text-indigo-400 px-2 py-0.5 rounded font-bold text-[10px]">Just Added 🚀</span>
+                </td>
+            `;
+            tbody.appendChild(newRow);
+            document.getElementById('new-loop-item').value = "";
+            triggerToast("✓ Custom line-item synchronized instantly with team Loop workspace!");
+        }
+
+        // Step 5 Database filter engine simulator
+        function filterExcelData(tierType) {
+            const rows = document.querySelectorAll('#excel-table-body tr');
+            rows.forEach(row => {
+                const targetVal = row.getAttribute('data-tier');
+                if (tierType === 'All' || targetVal === tierType) {
+                    row.style.display = 'table-row';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            triggerToast(`✓ Simulating Excel Table Slicer: showing ${tierType}`);
+        }
+
+        // Forecast calculator based on inflation multiplier parameter
+        function calculateForecast() {
+            const baseValue = 4000000; // 4 Million LKR
+            const inflationRate = parseInt(document.getElementById('param-inflation').value);
+            
+            // Adjust visual label text
+            document.getElementById('label-inflation').innerText = inflationRate + '%';
+            
+            // Basic simulation formula: Base Yield adjusted with compounding factor metric
+            const adjustedYield = Math.round(baseValue * (1 + (inflationRate / 100)));
+            
+            // Format number nicely to currency output format
+            const formattedResult = "LKR " + adjustedYield.toLocaleString('en-US');
+            document.getElementById('calculated-total').innerText = formattedResult;
+        }
+    </script>
+</body>
+</html>
